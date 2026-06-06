@@ -41,4 +41,5 @@ export const storage = {
     if (typeof window !== "undefined")
       sessionStorage.setItem(KEYS.session, "ok");
   },
+
 };

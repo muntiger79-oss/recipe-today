@@ -13,6 +13,7 @@ export const RECIPES: Recipe[] = [
     mainIngredients: ["돼지고기", "김치", "두부"],
     allIngredients: ["돼지고기", "김치", "두부", "대파", "양파", "고춧가루", "참기름", "국간장", "마늘"],
     youtubeQuery: "EBS 최고의 요리비결 김치찌개",
+    tags: ["단백질", "칼슘"],
     tip: "묵은지를 쓸수록 깊은 맛이 나고, 돼지고기는 먼저 볶아 기름을 뺀 뒤 끓이면 깔끔해요.",
     steps: [
       "돼지고기(목살·삼겹살)는 한 입 크기로 썰고, 김치는 2cm 길이로 자릅니다.",
@@ -34,6 +35,7 @@ export const RECIPES: Recipe[] = [
     mainIngredients: ["계란"],
     allIngredients: ["계란", "당근", "대파", "소금", "식용유"],
     youtubeQuery: "EBS 최고의 요리비결 계란말이",
+    tags: ["단백질", "성장기추천"],
     tip: "약불에서 천천히 말아야 속이 촉촉하게 완성돼요.",
     steps: [
       "계란 4개를 볼에 풀고 소금 1/4작은술로 간합니다.",
@@ -56,6 +58,7 @@ export const RECIPES: Recipe[] = [
     mainIngredients: ["돼지고기", "양파", "대파"],
     allIngredients: ["돼지고기", "양파", "대파", "고추장", "간장", "설탕", "참기름", "마늘", "생강", "후추"],
     youtubeQuery: "EBS 최고의 요리비결 돼지불백 볶음",
+    tags: ["단백질", "철분"],
     tip: "앞다리살이나 목살을 얇게 썰어 사용하면 더 부드러워요.",
     steps: [
       "돼지고기(앞다리살 또는 목살)는 불백용으로 얇게 썰어 준비합니다.",
@@ -68,7 +71,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 4,
-    emoji: "🥬",
+    emoji: "🥣",
     title: "시금치 된장국",
     category: "국물요리",
     time: "20분",
@@ -78,6 +81,7 @@ export const RECIPES: Recipe[] = [
     mainIngredients: ["시금치", "된장"],
     allIngredients: ["시금치", "된장", "두부", "대파", "멸치", "다시마", "마늘"],
     youtubeQuery: "EBS 최고의 요리비결 시금치 된장국",
+    tags: ["철분", "채소", "칼슘"],
     tip: "멸치·다시마 육수를 꼭 사용하면 훨씬 깊은 맛이 납니다.",
     steps: [
       "멸치와 다시마로 육수를 10분 우려냅니다. (물 3컵 기준)",
@@ -99,6 +103,7 @@ export const RECIPES: Recipe[] = [
     mainIngredients: ["소면", "계란", "애호박"],
     allIngredients: ["소면", "계란", "애호박", "당근", "멸치", "다시마", "간장", "소금", "참기름", "대파"],
     youtubeQuery: "EBS 최고의 요리비결 잔치국수",
+    tags: ["채소"],
     tip: "소면은 삶은 후 바로 찬물에 헹궈야 쫄깃한 식감이 살아납니다.",
     steps: [
       "멸치·다시마 육수를 만들고 간장 1큰술, 소금으로 간합니다.",
@@ -120,6 +125,7 @@ export const RECIPES: Recipe[] = [
     mainIngredients: ["닭고기", "감자", "당근"],
     allIngredients: ["닭고기", "감자", "당근", "양파", "대파", "고추장", "고춧가루", "간장", "설탕", "마늘", "생강"],
     youtubeQuery: "EBS 최고의 요리비결 닭볶음탕",
+    tags: ["단백질", "성장기추천", "채소"],
     tip: "닭은 반드시 핏물을 빼고 사용해야 잡내가 없어요.",
     steps: [
       "닭은 토막 내어 찬물에 10~20분 담가 핏물을 제거합니다.",
@@ -132,7 +138,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 7,
-    emoji: "🥩",
+    emoji: "🥣",
     title: "소고기 무국",
     category: "국물요리",
     time: "35분",
@@ -142,6 +148,7 @@ export const RECIPES: Recipe[] = [
     mainIngredients: ["소고기", "무"],
     allIngredients: ["소고기", "무", "대파", "간장", "참기름", "마늘", "소금", "후추"],
     youtubeQuery: "EBS 최고의 요리비결 소고기 무국",
+    tags: ["단백질", "철분", "성장기추천"],
     tip: "소고기는 먼저 참기름에 볶은 후 끓여야 고소한 맛이 납니다.",
     steps: [
       "소고기(국거리용)는 찬물에 30분 담가 핏물을 뺍니다.",
@@ -154,7 +161,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 8,
-    emoji: "🫑",
+    emoji: "🥓",
     title: "삼겹살 고추장 볶음",
     category: "메인요리",
     time: "20분",
@@ -164,6 +171,7 @@ export const RECIPES: Recipe[] = [
     mainIngredients: ["삼겹살", "양배추", "양파"],
     allIngredients: ["삼겹살", "양배추", "양파", "대파", "고추장", "간장", "설탕", "참기름", "마늘", "고춧가루"],
     youtubeQuery: "EBS 최고의 요리비결 삼겹살 고추장볶음",
+    tags: ["단백질"],
     tip: "삼겹살을 먼저 볶아 기름을 제거하면 덜 느끼하게 즐길 수 있어요.",
     steps: [
       "삼겹살은 한 입 크기로, 양배추·양파는 굵게 채썹니다.",
@@ -185,6 +193,7 @@ export const RECIPES: Recipe[] = [
     mainIngredients: ["밥", "계란"],
     allIngredients: ["밥", "계란", "대파", "당근", "간장", "소금", "식용유", "참기름"],
     youtubeQuery: "EBS 최고의 요리비결 볶음밥",
+    tags: ["단백질"],
     tip: "센 불과 뜨거운 팬이 핵심입니다. 밥은 따뜻한 것보다 식은 밥이 더 잘 볶아져요.",
     steps: [
       "당근과 대파는 잘게 다집니다.",
@@ -196,7 +205,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 10,
-    emoji: "🥗",
+    emoji: "🌱",
     title: "콩나물 무침",
     category: "반찬",
     time: "15분",
@@ -206,6 +215,7 @@ export const RECIPES: Recipe[] = [
     mainIngredients: ["콩나물"],
     allIngredients: ["콩나물", "대파", "마늘", "고춧가루", "간장", "참기름", "소금"],
     youtubeQuery: "EBS 최고의 요리비결 콩나물무침",
+    tags: ["채소"],
     tip: "콩나물은 뚜껑을 닫고 찌면 아삭한 식감이 살아납니다.",
     steps: [
       "콩나물은 깨끗이 씻어 냄비에 물 약간과 함께 뚜껑을 덮고 5분 찝니다.",
@@ -226,6 +236,7 @@ export const RECIPES: Recipe[] = [
     mainIngredients: ["소시지", "햄", "김치", "두부"],
     allIngredients: ["소시지", "햄", "김치", "두부", "양파", "대파", "라면사리", "고추장", "고춧가루", "마늘", "간장"],
     youtubeQuery: "EBS 최고의 요리비결 부대찌개",
+    tags: ["단백질", "칼슘"],
     tip: "고추장 대신 된장을 살짝 섞으면 더 구수한 맛이 납니다.",
     steps: [
       "소시지·햄은 먹기 좋게 썰고, 두부는 깍둑, 김치는 큼직하게 썹니다.",
@@ -247,6 +258,7 @@ export const RECIPES: Recipe[] = [
     mainIngredients: ["순두부", "계란"],
     allIngredients: ["순두부", "계란", "바지락", "양파", "대파", "고춧가루", "참기름", "마늘", "새우젓"],
     youtubeQuery: "EBS 최고의 요리비결 순두부찌개",
+    tags: ["단백질", "칼슘", "성장기추천"],
     tip: "뚝배기를 사용하면 오래 뜨겁게 유지되어 더 맛있습니다.",
     steps: [
       "뚝배기에 참기름을 두르고 고춧가루 1큰술을 볶아 붉은 기름을 냅니다.",
@@ -268,6 +280,7 @@ export const RECIPES: Recipe[] = [
     mainIngredients: ["밥", "참치캔", "마요네즈"],
     allIngredients: ["밥", "참치캔", "마요네즈", "간장", "계란", "오이", "깨", "참기름"],
     youtubeQuery: "EBS 최고의 요리비결 참치마요덮밥",
+    tags: ["단백질"],
     tip: "참치캔의 기름을 꼭 짜야 느끼하지 않아요.",
     steps: [
       "참치캔의 기름을 키친타월로 꼭 짜서 제거합니다.",
@@ -289,6 +302,7 @@ export const RECIPES: Recipe[] = [
     mainIngredients: ["밥", "김치"],
     allIngredients: ["밥", "김치", "계란", "대파", "참기름", "참깨", "간장", "식용유"],
     youtubeQuery: "EBS 최고의 요리비결 김치볶음밥",
+    tags: ["단백질"],
     tip: "묵은지를 사용하면 훨씬 맛있고, 버터 한 조각을 넣으면 풍미가 올라가요.",
     steps: [
       "김치는 잘게 썰고 김칫국물은 따로 둡니다.",
@@ -300,7 +314,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 15,
-    emoji: "🍤",
+    emoji: "🍥",
     title: "두부 조림",
     category: "반찬",
     time: "20분",
@@ -310,6 +324,7 @@ export const RECIPES: Recipe[] = [
     mainIngredients: ["두부"],
     allIngredients: ["두부", "대파", "마늘", "간장", "고춧가루", "설탕", "참기름", "식용유", "깨"],
     youtubeQuery: "EBS 최고의 요리비결 두부조림",
+    tags: ["단백질", "칼슘"],
     tip: "두부는 물기를 완전히 제거해야 팬에서 잘 구워지고 양념이 잘 배어요.",
     steps: [
       "두부는 1cm 두께로 썰어 소금을 약간 뿌린 뒤 키친타월로 물기를 제거합니다.",
@@ -321,7 +336,7 @@ export const RECIPES: Recipe[] = [
   },
   {
     id: 16,
-    emoji: "🫙",
+    emoji: "🥔",
     title: "감자 조림",
     category: "반찬",
     time: "25분",
@@ -331,6 +346,7 @@ export const RECIPES: Recipe[] = [
     mainIngredients: ["감자"],
     allIngredients: ["감자", "간장", "설탕", "참기름", "마늘", "깨", "식용유", "물엿"],
     youtubeQuery: "EBS 최고의 요리비결 감자조림",
+    tags: ["채소"],
     tip: "약불에서 천천히 조려야 감자가 으스러지지 않아요.",
     steps: [
       "감자는 한 입 크기로 깍둑썰기해서 전분을 제거하기 위해 물에 5분 담근 뒤 헹굽니다.",
@@ -352,6 +368,7 @@ export const RECIPES: Recipe[] = [
     mainIngredients: ["오이"],
     allIngredients: ["오이", "식초", "설탕", "소금", "고춧가루", "마늘", "깨", "물"],
     youtubeQuery: "EBS 최고의 요리비결 오이냉국",
+    tags: ["채소"],
     tip: "냉장고에 차갑게 넣어두었다가 먹으면 여름에 최고입니다.",
     steps: [
       "오이는 반으로 갈라 어슷썰기합니다.",
@@ -373,6 +390,7 @@ export const RECIPES: Recipe[] = [
     mainIngredients: ["카레가루", "감자", "당근", "양파"],
     allIngredients: ["카레가루", "감자", "당근", "양파", "돼지고기", "밥", "식용유", "소금", "후추"],
     youtubeQuery: "EBS 최고의 요리비결 카레라이스",
+    tags: ["채소", "단백질"],
     tip: "채소를 충분히 볶아야 단맛이 나고 깊은 맛이 납니다.",
     steps: [
       "감자·당근은 한 입 크기로, 양파는 굵게 썹니다. 돼지고기는 한 입 크기로 썹니다.",

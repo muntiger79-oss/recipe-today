@@ -28,6 +28,7 @@ export interface Recipe {
   steps: string[];
   youtubeQuery: string;
   tip?: string;
+  tags?: string[];
 }
 
 export interface WeeklyPlan {

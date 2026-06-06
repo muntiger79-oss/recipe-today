@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import type { Ingredient, RecipeUsage } from "@/types";
 import { storage } from "@/lib/storage";
-import { normalizeKorean } from "@/lib/utils";
+import { isUserIngUsedByRecipe } from "@/lib/utils";
 import IngredientManager from "@/components/IngredientManager";
 import RecipeSearch from "@/components/RecipeSearch";
 import WeeklyPlanner from "@/components/WeeklyPlanner";
@@ -104,18 +104,48 @@ function PinGate({ onUnlock }: { onUnlock: () => void }) {
   );
 }
 
+function Toast({ message }: { message: string }) {
+  return (
+    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white text-sm font-medium px-5 py-3 rounded-2xl shadow-xl animate-[fadeUp_0.3s_ease]">
+      {message}
+    </div>
+  );
+}
+
 export default function HomePage() {
   const [unlocked, setUnlocked] = useState(false);
   const [ready, setReady] = useState(false);
   const [tab, setTab] = useState<Tab>("ingredients");
   const [ingredients, setIngredients] = useState<Ingredient[]>([]);
   const [usageHistory, setUsageHistory] = useState<RecipeUsage[]>([]);
+  const [toast, setToast] = useState<string | null>(null);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const showToast = useCallback((msg: string) => {
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    setToast(msg);
+    toastTimer.current = setTimeout(() => setToast(null), 2500);
+  }, []);
 
   useEffect(() => {
     const ok = storage.isAuthenticated();
     setUnlocked(ok);
     if (ok) {
-      setIngredients(storage.getIngredients());
+      // 같은 이름 재료 자동 병합
+      const raw = storage.getIngredients();
+      const merged = Object.values(
+        raw.reduce<Record<string, typeof raw[number]>>((acc, ing) => {
+          const key = ing.name.replace(/\s/g, "");
+          if (acc[key]) {
+            acc[key] = { ...acc[key], quantity: acc[key].quantity + ing.quantity };
+          } else {
+            acc[key] = ing;
+          }
+          return acc;
+        }, {})
+      );
+      if (merged.length !== raw.length) storage.setIngredients(merged);
+      setIngredients(merged);
       setUsageHistory(storage.getUsageHistory());
     }
     setReady(true);
@@ -137,22 +167,11 @@ export default function HomePage() {
     recipeTitle: string,
     usedIngs: string[]
   ) => {
-    const updated = [...ingredients];
-    usedIngs.forEach((ingName) => {
-      const idx = updated.findIndex(
-        (i) =>
-          normalizeKorean(i.name).includes(normalizeKorean(ingName)) ||
-          normalizeKorean(ingName).includes(normalizeKorean(i.name))
-      );
-      if (idx !== -1) {
-        const newQty = updated[idx].quantity - 1;
-        if (newQty <= 0) {
-          updated.splice(idx, 1);
-        } else {
-          updated[idx] = { ...updated[idx], quantity: newQty };
-        }
-      }
-    });
+    // 레시피에 사용된 재료를 목록에서 완전히 제거 (별칭 포함)
+    const updated = ingredients.filter(
+      (ing) => !isUserIngUsedByRecipe(ing.name, usedIngs)
+    );
+    const removedCount = ingredients.length - updated.length;
     handleIngredientsChange(updated);
 
     const usage: RecipeUsage = {
@@ -164,6 +183,8 @@ export default function HomePage() {
     const newHistory = [usage, ...usageHistory];
     setUsageHistory(newHistory);
     storage.setUsageHistory(newHistory);
+
+    showToast(`🍳 ${recipeTitle} 완료! 재료 ${removedCount}개가 사용됐어요`);
   };
 
   if (!ready) return null;
@@ -207,6 +228,7 @@ export default function HomePage() {
           <IngredientManager
             ingredients={ingredients}
             onChange={handleIngredientsChange}
+            onAdd={(name) => showToast(`✓ ${name} 추가됐어요`)}
           />
         )}
         {tab === "recipes" && (
@@ -216,6 +238,8 @@ export default function HomePage() {
           <WeeklyPlanner ingredients={ingredients} onCook={handleCookRecipe} />
         )}
       </main>
+
+      {toast && <Toast message={toast} />}
     </div>
   );
 }
